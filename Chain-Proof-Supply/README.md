@@ -21,23 +21,44 @@ Created and maintained by **N J Bala Manikantan**.
 
 ## Table of Contents
 
-- [Key Features](#key-features)
-- [System Architecture](#system-architecture)
-- [Supply Chain Lifecycle](#supply-chain-lifecycle)
-- [Verification Sequence](#verification-sequence)
-- [Technology Stack](#technology-stack)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Demo Accounts](#demo-accounts)
-- [Testing](#testing)
-- [API Overview](#api-overview)
-- [Project Structure](#project-structure)
-- [Security](#security)
-- [Deployment](#deployment)
-- [Troubleshooting](#troubleshooting)
-- [Documentation](#documentation)
-- [License](#license)
+### Overview
+
+| # | Section | What you will find |
+| :---: | --- | --- |
+| 1 | [Key Features](#key-features) | Traceability, ledger, verification and fraud capabilities |
+| 2 | [System Architecture](#system-architecture) | Component topology and runtime diagram |
+| 3 | [Supply Chain Lifecycle](#supply-chain-lifecycle) | Product stages, transitions and verification outcomes |
+| 4 | [Verification Sequence](#verification-sequence) | QR scan to authenticity verdict sequence |
+| 5 | [Technology Stack](#technology-stack) | Languages, frameworks and infrastructure |
+
+### Getting Started
+
+| # | Section | What you will find |
+| :---: | --- | --- |
+| 6 | [Requirements](#requirements) | Toolchain versions and environment checks |
+| 7 | [Installation](#installation) | Docker Compose, local development and chaincode setup |
+| 8 | [Configuration](#configuration) | Environment variables and secrets |
+| 9 | [Demo Accounts](#demo-accounts) | Seeded users for each role |
+| 10 | [Testing](#testing) | Backend tests, API smoke suite and chaincode checks |
+
+### Platform Reference
+
+| # | Section | What you will find |
+| :---: | --- | --- |
+| 11 | [API Overview](#api-overview) | REST resource groups and authentication |
+| 12 | [Project Structure](#project-structure) | Source tree and module responsibilities |
+| 13 | [Security](#security) | Authentication, authorization and hardening |
+| 14 | [Deployment](#deployment) | Production topology and checklist |
+| 15 | [Troubleshooting](#troubleshooting) | Common issues and remedies |
+
+### Project
+
+| # | Section | What you will find |
+| :---: | --- | --- |
+| 16 | [Documentation](#documentation) | Detailed architecture, API and operations guides |
+| 17 | [License](#license) | MIT license and author attribution |
+
+<p align="right"><sub><a href="#chainproof---blockchain-supply-chain-traceability-platform">Back to top</a></sub></p>
 
 ## Key Features
 

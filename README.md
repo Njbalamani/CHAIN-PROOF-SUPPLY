@@ -20,15 +20,19 @@ details.
 
 ## Table of Contents
 
-- [Highlights](#highlights)
-- [Architecture](#architecture)
-- [Supply Chain Flow](#supply-chain-flow)
-- [Quick Start](#quick-start)
-- [Demo Accounts](#demo-accounts)
-- [Repository Layout](#repository-layout)
-- [Verification Status](#verification-status)
-- [Documentation](#documentation)
-- [License](#license)
+| # | Section | What you will find |
+| :---: | --- | --- |
+| 1 | [Highlights](#highlights) | Platform capabilities at a glance |
+| 2 | [Architecture](#architecture) | System topology and component diagram |
+| 3 | [Supply Chain Flow](#supply-chain-flow) | End-to-end lifecycle and verification flow |
+| 4 | [Quick Start](#quick-start) | Docker and local development setup |
+| 5 | [Demo Accounts](#demo-accounts) | Seeded users for every role |
+| 6 | [Repository Layout](#repository-layout) | Folder structure and module ownership |
+| 7 | [Verification Status](#verification-status) | Test, smoke and build results |
+| 8 | [Documentation](#documentation) | Architecture, API, database and testing guides |
+| 9 | [License](#license) | MIT license and attribution |
+
+<p align="right"><sub><a href="#chainproof-supply-chain-traceability-platform">Back to top</a></sub></p>
 
 ## Highlights
 
