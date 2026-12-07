@@ -1,0 +1,98 @@
+spring:
+  application:
+    name: chainproof
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+  forward-headers-strategy: framework
+
+chainproof:
+  jwt:
+    # 256-bit+ secret. MUST be overridden via environment in production.
+    secret: ${JWT_SECRET:change-me-in-production-this-is-a-development-only-secret-key-please-replace}
+    access-token-ttl-minutes: ${JWT_ACCESS_TTL_MINUTES:120}
+    issuer: ${JWT_ISSUER:chainproof}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    public-verify-per-minute: ${RATE_LIMIT_PUBLIC_VERIFY:30}
+    login-per-minute: ${RATE_LIMIT_LOGIN:10}
+    backend: ${RATE_LIMIT_BACKEND:memory}
+  bootstrap:
+    enabled: ${BOOTSTRAP_ENABLED:true}
+    admin-email: ${BOOTSTRAP_ADMIN_EMAIL:admin@chainproof.io}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:Admin@12345}
+    demo-enabled: ${BOOTSTRAP_DEMO_ENABLED:true}
+  blockchain:
+    # "simulated" (default, hash-chained development ledger) or "fabric" (real Hyperledger Fabric)
+    mode: ${BLOCKCHAIN_MODE:simulated}
+    fabric:
+      msp-id: ${FABRIC_MSP_ID:Org1MSP}
+      channel-name: ${FABRIC_CHANNEL:chainproofchannel}
+      chaincode-name: ${FABRIC_CHAINCODE:chainproof}
+      peer-endpoint: ${FABRIC_PEER_ENDPOINT:localhost:7051}
+      peer-host-override: ${FABRIC_PEER_HOST_OVERRIDE:peer0.org1.example.com}
+      tls-cert-path: ${FABRIC_TLS_CERT_PATH:}
+      cert-path: ${FABRIC_CERT_PATH:}
+      key-path: ${FABRIC_KEY_PATH:}
+      evaluate-timeout-seconds: ${FABRIC_EVALUATE_TIMEOUT:20}
+      endorse-timeout-seconds: ${FABRIC_ENDORSE_TIMEOUT:30}
+  qr:
+    verify-base-url: ${QR_VERIFY_BASE_URL:http://localhost:5173/verify}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  health:
+    redis:
+      enabled: false
+
+info:
+  app:
+    name: ChainProof
+    version: 1.0.0
+    description: Enterprise supply chain traceability platform
+
+logging:
+  level:
+    root: INFO
+    com.chainproof: INFO
+    org.hibernate.SQL: WARN

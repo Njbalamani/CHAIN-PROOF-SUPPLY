@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: chainproof-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-chainproof}
+      POSTGRES_USER: ${POSTGRES_USER:-chainproof}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chainproof}
+    ports:
+      - "5432:5432"
+    volumes:
+      - chainproof-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chainproof} -d ${POSTGRES_DB:-chainproof}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: chainproof-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_PORT: 8080
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-chainproof}
+      DATABASE_USERNAME: ${POSTGRES_USER:-chainproof}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-chainproof}
+      JWT_SECRET: ${JWT_SECRET:-replace-with-a-long-random-256-bit-secret-value}
+      JWT_ACCESS_TTL_MINUTES: ${JWT_ACCESS_TTL_MINUTES:-120}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      BOOTSTRAP_ENABLED: ${BOOTSTRAP_ENABLED:-true}
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-admin@chainproof.io}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-Admin@12345}
+      BOOTSTRAP_DEMO_ENABLED: ${BOOTSTRAP_DEMO_ENABLED:-false}
+      BLOCKCHAIN_MODE: ${BLOCKCHAIN_MODE:-simulated}
+      QR_VERIFY_BASE_URL: ${QR_VERIFY_BASE_URL:-http://localhost/verify}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+    container_name: chainproof-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "80:80"
+
+volumes:
+  chainproof-db:

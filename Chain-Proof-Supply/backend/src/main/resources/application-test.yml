@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:chainproof_test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+
+chainproof:
+  jwt:
+    secret: test-only-secret-key-that-is-at-least-sixty-four-characters-long-for-hs256-signing
+    access-token-ttl-minutes: 120
+  rate-limit:
+    enabled: false
+  bootstrap:
+    enabled: false
+    demo-enabled: false
+  blockchain:
+    mode: simulated
+
+logging:
+  level:
+    root: WARN
+    com.chainproof: INFO
